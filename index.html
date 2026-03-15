@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rishika, I Am Truly Sorry</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Georgia, serif;
+background:linear-gradient(180deg,#1e1e2f,#3a3a55);
+color:white;
+overflow-x:hidden;
+}
+
+.container{
+max-width:700px;
+margin:auto;
+padding:60px 25px;
+text-align:center;
+}
+
+h1{
+font-size:36px;
+font-weight:500;
+margin-bottom:30px;
+letter-spacing:1px;
+}
+
+#text{
+font-size:20px;
+line-height:1.8;
+color:#e6e6e6;
+min-height:120px;
+}
+
+button{
+margin-top:40px;
+padding:12px 30px;
+font-size:16px;
+border:none;
+border-radius:30px;
+background:#b76e79;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+background:#a55c67;
+}
+
+#final{
+display:none;
+margin-top:40px;
+}
+
+#final p{
+opacity:0;
+transition:opacity 1.5s;
+font-size:22px;
+line-height:1.8;
+}
+
+.heart{
+position:fixed;
+top:-20px;
+color:#d9a6a6;
+font-size:14px;
+animation:fall 10s linear infinite;
+opacity:0.4;
+}
+
+@keyframes fall{
+0%{transform:translateY(-20px);}
+100%{transform:translateY(110vh);}
+}
+
+.footer{
+margin-top:50px;
+font-size:18px;
+opacity:0.8;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8f6b3d46c.mp3?filename=romantic-piano-110624.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+<h1>Rishika, I Am Truly Sorry</h1>
+
+<p id="text"></p>
+
+<button onclick="showFinal()">Please Read This</button>
+
+<div id="final">
+
+<p>Rishika...</p>
+
+<p>I know I made a mistake.</p>
+
+<p>I regret it sincerely.</p>
+
+<p>Hurting you was never my intention.</p>
+
+<p>You deserve respect, honesty, and understanding.</p>
+
+<p>If my actions made you feel otherwise, I am deeply sorry.</p>
+
+<p>I am not writing this to pressure you.</p>
+
+<p>I only want to take responsibility for what I did.</p>
+
+<p>If you ever find it in your heart to forgive me, I would truly appreciate it.</p>
+
+<p>— Anirudh</p>
+
+</div>
+
+<div class="footer">
+Thank you for taking the time to read this.
+</div>
+
+</div>
+
+<script>
+
+const message="Rishika, I wanted to say this sincerely. I am truly sorry for my mistake. I understand that my actions may have hurt you, and for that I take full responsibility. Sometimes we realise the value of someone when we realise we might lose them. I respect your feelings and whatever decision you make. I only wanted to express my regret honestly.";
+
+let i=0;
+
+function typeWriter(){
+if(i < message.length){
+document.getElementById("text").innerHTML += message.charAt(i);
+i++;
+setTimeout(typeWriter,40);
+}
+}
+
+typeWriter();
+
+function showFinal(){
+
+let lines=document.querySelectorAll("#final p");
+document.getElementById("final").style.display="block";
+
+let i=0;
+
+function reveal(){
+if(i < lines.length){
+lines[i].style.opacity="1";
+i++;
+setTimeout(reveal,1500);
+}
+}
+
+reveal();
+
+}
+
+function createHeart(){
+
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤";
+
+heart.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},10000);
+
+}
+
+setInterval(createHeart,1200);
+
+</script>
+
+</body>
+</html>
